@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mars Colony Architect 3D</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Mars Colony Architect 3D</h1>
+      <p>This is an interactive 3D app: build your rocket in parts, fly to Mars, and grow a dome city with robots.</p>
+    </header>
+
+    <main>
+      <section class="controls">
+        <h2>1) Build Rocket Parts</h2>
+        <label>
+          Body color
+          <input id="bodyColor" type="color" value="#f44336" />
+        </label>
+        <label>
+          Accent color
+          <input id="accentColor" type="color" value="#ffd54f" />
+        </label>
+        <label>
+          Body segments
+          <input id="bodySegments" type="range" min="1" max="6" value="3" />
+          <span id="bodySegmentsValue" class="stat">3</span>
+        </label>
+        <label>
+          Booster pods
+          <input id="boosterCount" type="range" min="0" max="4" value="2" />
+          <span id="boosterCountValue" class="stat">2</span>
+        </label>
+        <label>
+          Engine power
+          <input id="enginePower" type="range" min="1" max="10" value="6" />
+        </label>
+        <label>
+          Fuel load
+          <input id="fuel" type="range" min="20" max="100" value="80" />
+        </label>
+
+        <h2>2) Mars Build Settings</h2>
+        <label>
+          Dome sections
+          <input id="domeSections" type="range" min="2" max="12" value="6" />
+          <span id="domeSectionsValue" class="stat">6</span>
+        </label>
+        <label>
+          City modules
+          <input id="cityModules" type="range" min="6" max="30" value="14" />
+          <span id="cityModulesValue" class="stat">14</span>
+        </label>
+
+        <h2>3) Mission</h2>
+        <div class="button-row">
+          <button id="launchBtn">Launch to Space</button>
+          <button id="landBtn" disabled>Land on Mars</button>
+          <button id="buildBtn" disabled>Build Dome & City</button>
+          <button id="learnBtn" disabled>Learning Place</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+
+        <h2>Mission Log</h2>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
+
+      <section class="scene-wrap">
+        <div class="scene-hud">
+          <strong>Tinker Mode:</strong> Drag to orbit · Wheel to zoom · Shift+drag to pan · Click a part to inspect
+          <span id="selectedPart">Selected: none</span>
+        </div>
+        <canvas id="scene"></canvas>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
